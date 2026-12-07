@@ -140,6 +140,47 @@ navorder: 3
 {% if colindex != 0 %} <!-- close last open row -->
 </div><div class="bigspacer"></div>
 {% endif %}
+
+<div class="bigspacer"></div>
+<div class="title subtle">Alumni</div>
+<div class="bigspacer"></div>
+{% assign current_alums = site.categories.team | where: "alum","true"%}
+{% assign memberindex = 0 %}
+{% for member in current_alums reversed %}
+	{% assign memberindex = memberindex | plus: 1 %}
+	{% assign colindex = memberindex | modulo: 2 %}
+	{% if colindex == 1 %} <!-- opening of a new row -->
+	<div class="row">
+	{% endif %}
+	<div class="col-md-6">
+		<div class="media">
+		                <a class="pull-left" href="{{ member.url }}">
+                                {% if member.image %}
+		    	        <img width=90 class="media-object" src="{{ member.image }}" style="float: left">
+                                {% else %}
+		    	        <img width=90 class="media-object" src="/assets/images/team/default-member.jpeg" style="float: left">
+				{% endif %}
+				</a>
+			 	<div class="media-body">
+				<div class="smallhead media-heading member-name"><a href="{{ member.url }}" class="off">{{ member.title }}</a></div>
+				<p class="smallnote">Years in lab: {{ member.yearjoined }}-{{member.yearleft}}</p>
+				{% if member.category == "Co-Mentee" %} <!-- opening of a new row -->
+				<p class="smallnote">Position in lab: Co-Mentee {{ member.position }} (Primary: {{member.primary}} lab)</p>
+				{% endif %}
+				{% if member.category == "Member" %} <!-- opening of a new row -->
+				<p class="smallnote">Position in lab: {{ member.position }}</p>
+				{% endif %}
+				<p class="smallnote">Position after lab: {{ member.nextposition }}</p>
+				</div>
+		</div>
+    </div>	  
+	{% if colindex == 0 %} <!-- closing a row -->
+	</div><div class="bigspacer"></div>
+	{% endif %}
+{% endfor %}
+{% if colindex != 0 %} <!-- close last open row -->
+</div><div class="bigspacer"></div>
+{% endif %}
 <!-- 
 <div class="bigspacer"></div>
 <div class="title subtle">Postdoctoral Researchers</div>

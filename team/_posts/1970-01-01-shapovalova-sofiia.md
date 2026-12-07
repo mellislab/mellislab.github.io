@@ -16,7 +16,10 @@ image: /assets/images/team/sofiia-shapovalova.jpg
 cv:
 other_institution: 
 other_institution_user_page: 
-alum: false
+alum: true
+yearjoined: 2026
+yearleft: 2026
+nextposition: Biotechnology industry
 ---
 
 Sofiia is a Master's student in the Biotechnology program at Columbia, doing research into COVID-19 strain mutations for her dissertation, and her interests are immune engineering and vaccine/cancer therapeutics. 
